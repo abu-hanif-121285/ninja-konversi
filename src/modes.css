@@ -1,0 +1,301 @@
+.map-page {
+  margin: calc(0px - var(--pad));
+  padding: var(--pad);
+  background:
+    linear-gradient(#02163eb5, #0647975e, #081f55ab),
+    url('./art/valley.webp') center / cover;
+  color: white;
+}
+.map-page .map-intro h3,
+.map-page .map-intro p {
+  text-align: center;
+  color: white;
+  text-shadow: 0 2px 2px #031643;
+}
+.map-page .map-intro h3 {
+  color: #ffeb94;
+  margin-bottom: 5px;
+}
+.map-routes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  padding: 20px 0 28px;
+}
+.map-routes button {
+  display: grid;
+  justify-items: center;
+  transition:
+    filter 0.2s,
+    translate 0.2s;
+}
+.map-routes button:hover {
+  translate: 0 -4px;
+  filter: brightness(1.13);
+}
+.map-routes button > img {
+  width: 92%;
+  height: clamp(170px, 29vh, 280px);
+  filter: drop-shadow(0 1px 1px #ffe870) drop-shadow(0 6px 8px #0824599e);
+  animation: bob 3s infinite ease-in-out;
+}
+.map-routes button > span {
+  display: grid;
+  text-align: center;
+  align-items: center;
+  width: 100%;
+  gap: 6px;
+  margin-top: -34px;
+  position: relative;
+}
+.map-routes b {
+  display: grid;
+  place-items: center;
+  background: url('./art/wood.webp') center / 100% 100%;
+  min-height: 50px;
+  padding: 4px 8px 5px;
+  filter: drop-shadow(0 3px 2px #07132e);
+  font: 400 clamp(17px, 2vw, 22px)/1 var(--display);
+  text-shadow: 0 2px #250800;
+}
+.map-routes button small {
+  color: white;
+  font-weight: 900;
+  text-shadow: 0 2px 1px #061535;
+}
+.map-routes .meter {
+  width: 75%;
+  margin: auto;
+  background: #071739;
+  box-shadow: 0 0 0 2px #83cfff;
+}
+.boss-link {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #311459, #5e21a3 70%, #451992);
+  border: 2px solid #ffda68;
+  border-radius: 17px;
+  min-height: 82px;
+  width: min(425px, 100%);
+  margin: auto;
+  padding: 10px 16px 10px 105px;
+  box-shadow:
+    inset 0 2px 1px #c887ff,
+    0 3px 1px #12062b;
+  transition: filter 0.2s;
+}
+.boss-link:hover {
+  filter: brightness(1.2);
+}
+.boss-link img {
+  position: absolute;
+  left: 0;
+  bottom: 3%;
+  width: 104px;
+  filter: drop-shadow(0 2px 1px #1b0042);
+}
+.boss-link span {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+}
+.boss-link span strong {
+  font: 400 1.6rem/1 var(--display);
+  color: #ffe874;
+  text-shadow: 0 2px 1px #220647;
+}
+.boss-link span small {
+  color: white;
+}
+.region-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 18px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center 70%;
+  min-height: 150px;
+  text-align: left;
+  padding: 20px;
+  box-shadow: inset 0 0 0 2px #0d224d;
+}
+.region-banner img {
+  position: absolute;
+  right: 4%;
+  bottom: 2%;
+  height: 94%;
+  width: 34%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px #091426c7);
+  animation: bob 3s infinite ease-in-out;
+}
+.region-text {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  width: 64%;
+  color: white;
+  text-shadow: 0 2px 2px #001843;
+}
+.region-text small {
+  font-size: 0.91rem;
+  color: #ffe37d;
+  font-weight: 900;
+}
+.region-text strong {
+  font: 400 clamp(1.5rem, 3vw, 2.1rem)/1 var(--display);
+}
+.level-path {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 13px;
+}
+.level-path button {
+  display: flex;
+  min-height: 110px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  border: 2px solid #c0d3ea;
+  border-radius: 15px;
+  box-shadow:
+    0 3px 0 #96afd2,
+    inset 0 2px 2px #fff8;
+  background: linear-gradient(15deg, #d2e0f1, #e9f3ff);
+  color: #4d6383;
+  padding: 9px 6px;
+  line-height: 1;
+  transition: filter 0.2s;
+}
+.level-path button:enabled:hover {
+  filter: brightness(1.12);
+}
+.level-path button.ready {
+  background: linear-gradient(#ffca37, #ff7c0a);
+  color: #512207;
+  border-color: #f8940c;
+  box-shadow:
+    0 3px 0 #b64505,
+    inset 0 2px 2px #fff7a7;
+}
+.level-path button.finished {
+  background: linear-gradient(#1aa7ff, #1152b0);
+  color: white;
+  border-color: #2666bb;
+  box-shadow:
+    0 3px 0 #0f347c,
+    inset 0 2px 2px #a8e0ff;
+}
+.level-path button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: 400 1.55rem/1 var(--display);
+}
+.level-path button b {
+  font: 700 1rem/1.1 var(--round);
+}
+.level-path button small {
+  color: inherit;
+  font-size: 0.83rem;
+}
+.level-path button div {
+  display: flex;
+  gap: 2px;
+}
+.level-path button img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.battle-guide {
+  display: grid;
+  gap: 12px;
+}
+.battle-guide p {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.battle-guide svg {
+  flex-shrink: 0;
+}
+@media (max-width: 740px) {
+  .map-routes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .map-routes button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .map-routes button > img {
+    height: clamp(93px, 14vh, 144px);
+    width: 34%;
+  }
+  .map-routes button > span {
+    margin: 0;
+  }
+  .map-routes b {
+    min-height: 39px;
+  }
+  .map-routes .meter {
+    height: 9px;
+  }
+  .boss-link {
+    min-height: 72px;
+    padding: 8px 9px 8px 80px;
+    gap: 4px;
+  }
+  .boss-link img {
+    width: 79px;
+  }
+  .boss-link span strong {
+    font-size: 1.32rem;
+  }
+  .region-banner {
+    padding: 14px;
+    min-height: 124px;
+  }
+  .region-text {
+    font-size: 0.86rem;
+  }
+  .region-banner img {
+    right: 2%;
+  }
+  .level-path {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .level-path button {
+    min-height: 70px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    grid-template-rows: 1fr 15px;
+    align-items: center;
+    justify-items: center;
+  }
+  .level-path button span {
+    grid-row: span 2;
+    flex-direction: column-reverse;
+    font-size: 1.12rem;
+  }
+  .level-path button b {
+    font-size: 0.93rem;
+  }
+  .level-path button small {
+    font-size: 0.73rem;
+  }
+  .level-path button img {
+    width: 14px;
+    height: 14px;
+  }
+}

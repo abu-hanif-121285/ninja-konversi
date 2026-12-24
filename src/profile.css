@@ -1,0 +1,201 @@
+.player-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: white;
+  border-radius: 14px;
+  border: 2px solid #c0d6f2;
+  font-weight: 900;
+}
+.player-choice:hover {
+  border-color: #176be2;
+}
+.player-choice .avatar {
+  width: 42px;
+}
+.hero-choice {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  min-width: 0;
+  background: radial-gradient(ellipse at 50% 62%, #98d4ff, #579bd8 55%, #245394);
+  border-radius: 20px;
+  border: 3px solid #3262a1;
+  box-shadow:
+    inset 0 0 0 3px #85b6f3,
+    0 3px 1px #123c79;
+  padding: 10px;
+  transition: filter 0.2s;
+}
+.hero-choice:hover {
+  filter: brightness(1.13);
+}
+.hero-choice img {
+  width: 95%;
+  max-height: clamp(130px, 34dvh, 300px);
+  object-fit: contain;
+  filter: drop-shadow(0 5px 3px #0718435c);
+}
+.hero-choice[aria-pressed='true'] {
+  background: radial-gradient(ellipse at 50% 40%, #ffeeb9, #f8ac37 64%, #e77003);
+  border-color: #d1650b;
+  box-shadow:
+    inset 0 0 0 3px #ffef88,
+    0 3px 1px #9f3d07;
+}
+.hero-choice strong {
+  font: 400 1.6rem var(--display);
+  color: white;
+  text-shadow: 0 2px 2px #061d4b;
+  -webkit-text-stroke: 0.11em #0a2457;
+  paint-order: stroke fill;
+}
+.choice-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: white;
+  background: #16a34a;
+  border: 2px solid white;
+  border-radius: 50%;
+  padding: 2px;
+}
+.toggle-line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 15px 8px;
+  border-bottom: 1px solid #d0dbea;
+}
+.toggle-line i {
+  width: 52px;
+  display: flex;
+  align-items: center;
+  height: 29px;
+  margin-left: auto;
+  border-radius: 22px;
+  background: #7892af;
+  box-shadow: inset 0 2px 4px #12234166;
+}
+.toggle-line i::after {
+  content: '';
+  width: 23px;
+  height: 23px;
+  margin: 3px;
+  border-radius: 50%;
+  background: linear-gradient(#fff, #e1edff);
+  box-shadow: 0 2px 3px #00132363;
+  transition: transform 0.2s;
+}
+.toggle-line[aria-checked='true'] i {
+  background: #18bb55;
+}
+.toggle-line[aria-checked='true'] i::after {
+  transform: translateX(23px);
+}
+.toggle-line span {
+  width: 35px;
+  text-align: left;
+  font-size: 0.89rem;
+}
+.achievements {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+.achievements > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px 0;
+  border-top: 1px solid #c7d9ed;
+}
+.achievements img {
+  width: 53px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: grayscale(1) opacity(0.64);
+}
+.achievements .earned img {
+  filter: drop-shadow(0 3px 2px #283b6640);
+}
+.achievements span {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+  line-height: 1.25;
+}
+.achievements .earned b {
+  color: #087142;
+}
+.achievements svg {
+  flex-shrink: 0;
+}
+.ons-skills {
+  border-top: 2px solid #bdd9f8;
+  padding: 18px 0 6px;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.shop-grid.weapons {
+  grid-template-columns: repeat(3, 1fr);
+}
+.shop-grid > div {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  text-align: center;
+  padding: 15px 10px;
+  border: 2px solid #bfd7f3;
+  border-radius: 16px;
+  background: linear-gradient(#d8ecff, white);
+}
+.shop-grid > div.equipped {
+  background: linear-gradient(#ffe7a6, white);
+  border-color: #efae29;
+}
+.shop-grid > div > img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #0b326f52);
+}
+.shop-grid h4 {
+  align-self: center;
+  font-size: 1rem;
+}
+@media (max-width: 680px) {
+  .shop-grid,
+  .shop-grid.weapons,
+  .achievements {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .shop-grid > div {
+    gap: 10px;
+    padding-inline: 6px;
+  }
+  .shop-grid > div > img {
+    height: 110px;
+  }
+  .shop-grid .compact {
+    padding: 6px;
+    font-size: 0.86rem;
+  }
+  .achievements {
+    grid-template-columns: 1fr;
+  }
+  .achievements > div {
+    padding: 10px 0;
+  }
+}

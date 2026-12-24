@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@import '@fontsource/lilita-one/latin-400.css';
+@import '@fontsource/fredoka/latin-600.css';
+@import '@fontsource/fredoka/latin-700.css';
+@import '@fontsource/nunito/latin-700.css';
+@import '@fontsource/nunito/latin-800.css';
+@import '@fontsource/nunito/latin-900.css';
+
+:root {
+  --display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --round: 'Fredoka', 'Nunito', sans-serif;
+  color: #112551;
+  background-color: #163d7e;
+  font:
+    700 16px/1.4 'Nunito',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  min-width: 300px;
+  overscroll-behavior: none;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #54d7ff;
+  outline-offset: 3px;
+}
+button,
+img {
+  -webkit-user-drag: none;
+}
+img {
+  user-select: none;
+}
+button svg {
+  flex-shrink: 0;
+}
+button {
+  user-select: none;
+}
+#root {
+  min-height: 100dvh;
+}
+.splash {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    linear-gradient(#2389f7bf, #09235aba),
+    url('./art/valley.webp') center / cover;
+  animation: fade-out 0.26s ease 0.55s both;
+  pointer-events: none;
+}
+.splash img {
+  width: min(72vw, 620px);
+  filter: drop-shadow(0 7px 8px #071e66b0);
+  animation: launch 0.57s cubic-bezier(0.22, 0.89, 0.46, 1.43) both;
+}
+.splash i {
+  background: #10295d;
+  height: 12px;
+  box-shadow:
+    0 0 0 1px #ffde80,
+    0 3px 5px #002565;
+  width: 42%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.splash i::before {
+  display: block;
+  content: '';
+  height: 100%;
+  background: linear-gradient(#ffe876, #ff9d18);
+  animation: loading 0.55s ease both;
+}
+@keyframes loading {
+  from {
+    width: 5%;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes launch {
+  from {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}

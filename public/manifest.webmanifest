@@ -1,0 +1,15 @@
+{
+  "name": "Ninja Math Adventure",
+  "short_name": "Ninja Math",
+  "description": "Petualangan ninja konversi satuan jarak, berat, dan volume untuk kelas 6 SD.",
+  "lang": "id",
+  "display": "standalone",
+  "background_color": "#163d7e",
+  "theme_color": "#123c82",
+  "scope": "./",
+  "start_url": "./",
+  "icons": [
+    { "src": "./ninja-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./ninja-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

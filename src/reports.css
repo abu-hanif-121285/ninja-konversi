@@ -1,0 +1,205 @@
+.result-shade .window-body {
+  padding: 0;
+}
+.victory {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6%;
+  padding: 14px var(--pad);
+  isolation: isolate;
+  overflow: hidden;
+  text-align: left;
+  background: linear-gradient(#104182, #246ecc);
+  color: white;
+}
+.victory.winner {
+  background:
+    radial-gradient(circle at 30% 50%, #008dff9b, #133381ce),
+    url('./art/valley.webp') center / cover;
+}
+.victory img {
+  width: 24%;
+  max-height: 135px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 4px #0821579d);
+  animation: launch 0.55s cubic-bezier(0.15, 0.6, 0.33, 1.55);
+}
+.victory h3 {
+  color: #ffed83;
+  line-height: 1.08;
+  text-shadow: 0 3px 1px #412314;
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  margin-bottom: 0.18em;
+}
+.victory span {
+  max-width: 66%;
+  display: grid;
+  text-shadow: 0 2px 2px #061b49;
+}
+.victory i {
+  position: absolute;
+  top: -14px;
+  width: 6px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confetti 3.1s linear infinite;
+  z-index: -1;
+}
+@keyframes confetti {
+  to {
+    transform: translate(22px, 220px) rotate(470deg) rotateY(225deg);
+  }
+}
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #e1efff;
+  border-radius: 16px;
+  padding: 14px 0;
+}
+.result-stats span {
+  text-align: center;
+  color: #375484;
+  font-size: 0.95em;
+}
+.result-stats span + span {
+  border-left: 1px solid #b1cdec;
+}
+.result-stats span b {
+  display: block;
+  font: 400 clamp(1.3rem, 2.6vw, 1.75rem)/1.14 var(--display);
+  color: #134d9e;
+}
+.result-stats span:nth-child(2) b {
+  color: #078043;
+}
+.result-stats span:nth-child(3) b {
+  color: #ce2844;
+}
+.review-item summary span {
+  display: inline-flex;
+  width: calc(100% - 1.5em);
+  align-items: center;
+  gap: 7px;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.review-item summary svg {
+  flex-shrink: 0;
+}
+.history-row > summary small {
+  display: block;
+  font-weight: 700;
+  padding-left: 18px;
+}
+.history-row > summary span {
+  float: right;
+  color: #1859ae;
+}
+.mastery {
+  display: grid;
+  gap: 13px;
+}
+.mastery-row {
+  display: grid;
+  grid-template-columns: 73px 1fr 60px 70px;
+  gap: 12px;
+  align-items: center;
+}
+.mastery-row span:not(.meter),
+.mastery-row small {
+  text-align: right;
+  font-weight: 900;
+}
+.mastery-row .meter {
+  height: 15px;
+}
+.recent-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  min-height: 132px;
+  border-bottom: 1px solid #b1ceee;
+  margin: 8px 0;
+}
+.recent-chart span {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.82rem;
+}
+.recent-chart i {
+  display: block;
+  width: clamp(18px, 4vw, 33px);
+  background: linear-gradient(#23cefa, #255dd8);
+  border-radius: 5px 5px 0 0;
+}
+.rank-list {
+  display: grid;
+  gap: 6px;
+}
+.rank-list li {
+  display: grid;
+  grid-template-columns: 24px 52px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #dfedff;
+  border-radius: 14px;
+}
+.rank-list .avatar {
+  width: 47px;
+}
+.rank-list li.active {
+  background: #ffedc4;
+  box-shadow: inset 0 0 0 2px #ffa925;
+}
+.rank-list li > b {
+  font: 1.28rem var(--display);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .fold {
+    padding: 0 10px;
+  }
+  .result-stats {
+    padding: 11px 0;
+  }
+  .result-stats span {
+    font-size: 0.81rem;
+  }
+  .result-stats span b {
+    font-size: 1.1rem;
+  }
+  .history-row > summary span {
+    float: none;
+    display: block;
+    margin-left: 17px;
+  }
+  .mastery-row {
+    grid-template-columns: 57px 1fr 47px 48px;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .mastery-row small {
+    font-size: 0.77rem;
+  }
+  .recent-chart span small {
+    font-size: 0.73rem;
+  }
+  .rank-list li {
+    grid-template-columns: 15px 37px 1fr auto;
+    gap: 7px;
+    padding: 8px;
+  }
+  .rank-list .avatar {
+    width: 35px;
+  }
+  .rank-list li strong {
+    font-size: 0.86rem;
+  }
+}
