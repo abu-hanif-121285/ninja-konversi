@@ -13,6 +13,7 @@ export default defineConfig({
   // Relative paths make the app work both at the domain root and in a GitHub Pages repository subpath.
   base: "./",
   plugins: [react(), tailwindcss(), viteSingleFile()],
+  base: "/ninja-konversi/",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
